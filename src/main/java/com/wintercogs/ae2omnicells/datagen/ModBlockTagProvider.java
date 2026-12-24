@@ -29,7 +29,7 @@ public class ModBlockTagProvider extends BlockTagsProvider
                 .add(OCBlocks.NETHERITE_SCRAP_BLOCK.key())
                 .add(OCBlocks.SINGULARITY_BLOCK.key());
 
-        tag(Tags.Blocks.STORAGE_BLOCKS)
+        tag(Tags.BlockItems.STORAGE_BLOCKS.block())
                 .add(OCBlocks.ENDER_INGOT_BLOCK.key())
                 .add(OCBlocks.NETHERITE_SCRAP_BLOCK.key())
                 .add(OCBlocks.SINGULARITY_BLOCK.key());

@@ -30,7 +30,7 @@ public class ModItemTagProvider extends ItemTagsProvider
         tag(Tags.Items.NUGGETS)
                 .add(OCItems.ENDER_NUGGET.key());
 
-        tag(Tags.Items.STORAGE_BLOCKS)
+        tag(Tags.BlockItems.STORAGE_BLOCKS.item())
                 .add(OCBlocks.ENDER_INGOT_BLOCK.asItem().builtInRegistryHolder().key())
                 .add(OCBlocks.NETHERITE_SCRAP_BLOCK.asItem().builtInRegistryHolder().key())
                 .add(OCBlocks.SINGULARITY_BLOCK.asItem().builtInRegistryHolder().key());
