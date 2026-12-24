@@ -3,6 +3,7 @@ package com.wintercogs.ae2omnicells.common.me;
 import appeng.api.storage.cells.ICellHandler;
 import appeng.api.storage.cells.ISaveProvider;
 import appeng.api.storage.cells.StorageCell;
+import com.wintercogs.ae2omnicells.common.me.util.MECellUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.util.thread.EffectiveSide;
 import org.jetbrains.annotations.Nullable;
@@ -30,9 +31,13 @@ public class AEUniversalCellHandler implements ICellHandler
     @Override
     public @Nullable StorageCell getCellInventory(ItemStack itemStack, @Nullable ISaveProvider iSaveProvider)
     {
-        if (!EffectiveSide.get().isServer()) return null;
         if (!(itemStack.getItem() instanceof IAEUniversalCell cellItem)) return null;
         if (itemStack.getCount() != 1) return null;
+
+        if (!EffectiveSide.get().isServer())
+        {
+            return MECellUtils.CLIENT_PORTABLE_EMPTY_CELL;
+        }
 
         AEUniversalCellData cellData = AEUniversalCellData.computeIfAbsentCellDataForItemStack(itemStack);
         if (cellData == null) return null;
