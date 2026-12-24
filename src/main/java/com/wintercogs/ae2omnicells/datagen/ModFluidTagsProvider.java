@@ -1,6 +1,5 @@
 package com.wintercogs.ae2omnicells.datagen;
 
-import com.wintercogs.ae2omnicells.AE2OmniCells;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.FluidTagsProvider;
@@ -14,7 +13,7 @@ public class ModFluidTagsProvider extends FluidTagsProvider
 
     public ModFluidTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
-        super(output, lookupProvider, AE2OmniCells.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

@@ -1,7 +1,6 @@
 package com.wintercogs.ae2omnicells.datagen;
 
 import appeng.api.ids.AETags;
-import com.wintercogs.ae2omnicells.AE2OmniCells;
 import com.wintercogs.ae2omnicells.common.init.OCBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -17,7 +16,7 @@ public class ModBlockTagProvider extends BlockTagsProvider
 
     public ModBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
-        super(output, lookupProvider, AE2OmniCells.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

@@ -37,10 +37,10 @@ public class DataGenerators
         LOGGER.info("数据生成启动");
 
         // 生成物品和方块模型
-        event.createProvider(ModModelProvider::new);
+        event.addProvider(ModModelProvider::new);
         // 生成标签
-        event.createProvider(ModBlockTagProvider::new);
-        event.createProvider(ModItemTagProvider::new);
-        event.createProvider(ModFluidTagsProvider::new);
+        event.addProvider(ModBlockTagProvider::new);
+        event.addProvider(ModItemTagProvider::new);
+        event.addProvider(ModFluidTagsProvider::new);
     }
 }

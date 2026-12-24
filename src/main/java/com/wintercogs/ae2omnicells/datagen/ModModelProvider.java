@@ -42,7 +42,7 @@ public class ModModelProvider extends ModelProvider
 
     public ModModelProvider(PackOutput output)
     {
-        super(output, AE2OmniCells.MODID);
+        super(output);
     }
 
     @Override

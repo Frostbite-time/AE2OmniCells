@@ -718,7 +718,7 @@ public class ModRecipeProvider extends RecipeProvider
                 .define('B', OCItems.OMNI_LINK_PROCESSOR)
                 .define('C', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
                 .define('D', AEItems.LOGIC_PROCESSOR)
-                .unlockedBy("has_ender_ingot", has(OCItems.ENDER_INGOT))
+                .unlockedBy("has_ender_ingot", has(OCItems.ENDER_INGOT.get()))
                 .save(output, craftingUnitShapedId(OCBlocks.OMNI_CRAFTING_UNIT_BLOCK));
         shaped(RecipeCategory.MISC, OCBlocks.COMPLEX_CRAFTING_UNIT_BLOCK)
                 .pattern("ABA")
@@ -728,7 +728,7 @@ public class ModRecipeProvider extends RecipeProvider
                 .define('B', OCItems.COMPLEX_LINK_PROCESSOR)
                 .define('C', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
                 .define('D', AEItems.LOGIC_PROCESSOR)
-                .unlockedBy("has_charged_ender_ingot", has(OCItems.CHARGED_ENDER_INGOT))
+                .unlockedBy("has_charged_ender_ingot", has(OCItems.CHARGED_ENDER_INGOT.get()))
                 .save(output, craftingUnitShapedId(OCBlocks.COMPLEX_CRAFTING_UNIT_BLOCK));
         shaped(RecipeCategory.MISC, OCBlocks.QUANTUM_CRAFTING_UNIT_BLOCK)
                 .pattern("ABA")
@@ -738,7 +738,7 @@ public class ModRecipeProvider extends RecipeProvider
                 .define('B', OCItems.MULTIDIMENSIONAL_EXPANSION_PROCESSOR)
                 .define('C', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
                 .define('D', AEItems.LOGIC_PROCESSOR)
-                .unlockedBy("has_charged_ender_ingot", has(OCItems.CHARGED_ENDER_INGOT))
+                .unlockedBy("has_charged_ender_ingot", has(OCItems.CHARGED_ENDER_INGOT.get()))
                 .save(output, craftingUnitShapedId(OCBlocks.QUANTUM_CRAFTING_UNIT_BLOCK));
 
     }

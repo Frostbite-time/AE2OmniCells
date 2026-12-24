@@ -4,10 +4,17 @@ import appeng.client.renderer.blockentity.CraftingMonitorRenderer;
 import com.wintercogs.ae2omnicells.client.render.OmniCraftingCubeModel;
 import com.wintercogs.ae2omnicells.client.tint.UniversalCellStateTintSource;
 import com.wintercogs.ae2omnicells.common.init.OCBlockEntities;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+import java.util.Objects;
 
 public class AE2ClientPlugin
 {
@@ -24,12 +31,8 @@ public class AE2ClientPlugin
      */
     public static void onRegister(IEventBus modEventBus, IEventBus gameEventBus)
     {
-        // 注册合成监控器渲染
-        modEventBus.addListener(AE2ClientPlugin::registerEntityRenderers);
-        // 注册合成存储器已成型状态的自定义 blockstate 模型
-        modEventBus.addListener(AE2ClientPlugin::registerBlockStateModels);
-        // 注册元件led和便携元件screen颜色
-        modEventBus.addListener(AE2ClientPlugin::registerItemTintSources);
+        // 注册合成监控器渲染、合成存储器自定义 blockstate 模型以及元件染色源
+        modEventBus.addListener(AE2ClientPlugin::registerClientRegistryEntries);
     }
 
     /**
@@ -41,18 +44,24 @@ public class AE2ClientPlugin
         AE2StorageModels.registerStorageModels();
     }
 
-    private static void registerBlockStateModels(RegisterBlockStateModels event)
+    private static void registerClientRegistryEntries(RegisterEvent event)
     {
-        event.registerModel(OmniCraftingCubeModel.Unbaked.ID, OmniCraftingCubeModel.Unbaked.MAP_CODEC);
+        // 注册合成监控器渲染
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper ->
+                registerBlockEntityRenderer(helper, OCBlockEntities.OMNI_CRAFTING_MONITOR_BLOCK_ENTITY.get(), CraftingMonitorRenderer::new));
+        // 注册合成存储器已成型状态的自定义 blockstate 模型
+        event.register(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE, helper ->
+                helper.register(OmniCraftingCubeModel.Unbaked.ID, OmniCraftingCubeModel.Unbaked.MAP_CODEC));
+        // 注册元件led和便携元件screen颜色
+        event.register(ClientRegistries.ITEM_TINT_SOURCE_TYPE, helper ->
+                helper.register(UniversalCellStateTintSource.ID, UniversalCellStateTintSource.MAP_CODEC));
     }
 
-    private static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(
+            RegisterEvent.RegisterHelper<BlockEntityRendererProvider<?, ?>> helper,
+            BlockEntityType<? extends T> type,
+            BlockEntityRendererProvider<T, S> provider)
     {
-        event.registerBlockEntityRenderer(OCBlockEntities.OMNI_CRAFTING_MONITOR_BLOCK_ENTITY.get(), CraftingMonitorRenderer::new);
-    }
-
-    private static void registerItemTintSources(RegisterColorHandlersEvent.ItemTintSources event)
-    {
-        event.register(UniversalCellStateTintSource.ID, UniversalCellStateTintSource.MAP_CODEC);
+        helper.register(Objects.requireNonNull(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)), provider);
     }
 }

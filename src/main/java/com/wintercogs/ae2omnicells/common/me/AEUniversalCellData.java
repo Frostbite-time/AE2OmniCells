@@ -31,6 +31,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
+import java.util.function.Supplier;
 
 /**
  * uuid -> {@link net.minecraft.world.level.saveddata.SavedData} 数据的管理类
@@ -97,14 +98,11 @@ public class AEUniversalCellData extends SavedData
         this.pendingReadErrors = pendingReadErrors;
     }
 
-    private static final SavedDataType.Factory<AEUniversalCellData> DATA_FACTORY = level -> {
+    private static final Supplier<AEUniversalCellData> DATA_FACTORY = () -> {
         Object2LongOpenHashMap<AEKey> s = new Object2LongOpenHashMap<>();
         s.defaultReturnValue(0L);
         return new AEUniversalCellData(s, new ObjectArrayList<>());
     };
-
-    private static final SavedDataType.Factory<Codec<AEUniversalCellData>> CODEC_FACTORY =
-            level -> createCodec(level != null ? level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
 
     /**
      * 获取原始存储数据（fastutil 原生 Map，便于无装箱访问）
@@ -124,7 +122,7 @@ public class AEUniversalCellData extends SavedData
 
         ensureSaveDirExists(server);
 
-        return server.getDataStorage().get(makeType(uuid));
+        return server.getDataStorage().get(makeType(uuid, server.registryAccess()));
     }
 
     /**
@@ -166,7 +164,7 @@ public class AEUniversalCellData extends SavedData
         Object2LongOpenHashMap<AEKey> s = new Object2LongOpenHashMap<>();
         s.defaultReturnValue(0L);
         AEUniversalCellData newData = new AEUniversalCellData(s);
-        dataStorage.set(makeType(fresh), newData);
+        dataStorage.set(makeType(fresh, server.registryAccess()), newData);
         // 不为空数据标脏，直到有insert/extract操作后由它们标脏
 
         return newData;
@@ -331,9 +329,9 @@ public class AEUniversalCellData extends SavedData
     /**
      * 生成 DataStorage 的路径（保持子路径：ae_universal_cell_data/<uuid>）
      */
-    private static SavedDataType<@NotNull AEUniversalCellData> makeType(@NotNull UUID uuid)
+    private static SavedDataType<@NotNull AEUniversalCellData> makeType(@NotNull UUID uuid, HolderLookup.@NotNull Provider registries)
     {
-        return new SavedDataType<>(Identifier.fromNamespaceAndPath(SAVED_FOLDER_NAME, uuid.toString()), DATA_FACTORY, CODEC_FACTORY);
+        return new SavedDataType<>(Identifier.fromNamespaceAndPath(SAVED_FOLDER_NAME, uuid.toString()), DATA_FACTORY, createCodec(registries));
     }
 
     /**

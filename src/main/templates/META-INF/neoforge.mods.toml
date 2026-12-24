@@ -84,7 +84,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="ae2"
     type="required"
-    versionRange="[26.3.2-alpha,)"
+    versionRange="[26.4.1-alpha,)"
     ordering="AFTER"
     side="BOTH"
 

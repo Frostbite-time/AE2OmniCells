@@ -32,6 +32,7 @@ import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
+import java.util.function.Supplier;
 
 /**
  * 基于AEUniversalCellData的BigInteger版本，无其他逻辑更变，
@@ -96,14 +97,11 @@ public class AEBigIntegerCellData extends SavedData
         this.pendingReadErrors = pendingReadErrors;
     }
 
-    private static final SavedDataType.Factory<AEBigIntegerCellData> DATA_FACTORY = level -> {
+    private static final Supplier<AEBigIntegerCellData> DATA_FACTORY = () -> {
         Object2ObjectOpenHashMap<AEKey, BigInteger> s = new Object2ObjectOpenHashMap<>();
         s.defaultReturnValue(BigInteger.ZERO);
         return new AEBigIntegerCellData(s, new ObjectArrayList<>());
     };
-
-    private static final SavedDataType.Factory<Codec<AEBigIntegerCellData>> CODEC_FACTORY =
-            level -> createCodec(level != null ? level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
 
     /**
      * 获取原始存储数据
@@ -123,7 +121,7 @@ public class AEBigIntegerCellData extends SavedData
 
         ensureSaveDirExists(server);
 
-        return server.overworld().getDataStorage().get(makeType(uuid));
+        return server.overworld().getDataStorage().get(makeType(uuid, server.registryAccess()));
     }
 
     /**
@@ -165,7 +163,7 @@ public class AEBigIntegerCellData extends SavedData
         Object2ObjectOpenHashMap<AEKey, BigInteger> s = new Object2ObjectOpenHashMap<>();
         s.defaultReturnValue(BigInteger.ZERO);
         AEBigIntegerCellData newData = new AEBigIntegerCellData(s);
-        dataStorage.set(makeType(fresh), newData);
+        dataStorage.set(makeType(fresh, server.registryAccess()), newData);
         // 不为空数据标脏，直到有insert/extract操作后由它们标脏
 
         return newData;
@@ -327,9 +325,9 @@ public class AEBigIntegerCellData extends SavedData
 
     // ---------------------------------- 辅助方法 ----------------------------------
 
-    private static SavedDataType<@NotNull AEBigIntegerCellData> makeType(@NotNull UUID uuid)
+    private static SavedDataType<@NotNull AEBigIntegerCellData> makeType(@NotNull UUID uuid, HolderLookup.@NotNull Provider registries)
     {
-        return new SavedDataType<>(Identifier.fromNamespaceAndPath(SAVED_FOLDER_NAME, uuid.toString()), DATA_FACTORY, CODEC_FACTORY);
+        return new SavedDataType<>(Identifier.fromNamespaceAndPath(SAVED_FOLDER_NAME, uuid.toString()), DATA_FACTORY, createCodec(registries));
     }
 
     /**

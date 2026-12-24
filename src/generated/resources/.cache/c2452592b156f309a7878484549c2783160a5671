@@ -1,4 +1,4 @@
-// 26.3	2026-10-04T22:14:30.5325002	Registries for reloadable
+// 26.4.1	2026-12-24T15:43:37.1061206	ae2omnicells-global/Registries for Reloadable (ae2omnicells[0]): [ae2omnicells]
 879e3a6a790fbc901bea910fdf1fb8150e1c715c data/ae2omnicells/advancement/recipes/building_blocks/ender_ingot_block_from_ingots.json
 fd1ed84b15822639a8fb2943d25c7b3942c5088b data/ae2omnicells/advancement/recipes/building_blocks/netherite_scrap_block_from_ingots.json
 353583bc615204414bb9a62b640fad12d8e7112a data/ae2omnicells/advancement/recipes/building_blocks/singularity_block_from_ingots.json
